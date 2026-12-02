@@ -193,6 +193,17 @@
                   <ellipse cx="250" cy="250" rx="207" ry="110" transform="rotate(35 250 250)"/>
                   <circle cx="250" cy="250" r="207"/>
                   <path d="M15 250H485M250 15V485"/>
+                  <g class="orbit-effects">
+                    <g class="orbit-signal" transform="rotate(-35 250 250)">
+                      <ellipse class="orbit-tail" cx="250" cy="250" rx="207" ry="110" pathLength="100"/>
+                      <ellipse class="orbit-dot" cx="250" cy="250" rx="207" ry="110" pathLength="100"/>
+                    </g>
+                    <g class="orbit-signal orbit-signal-second" transform="rotate(35 250 250)">
+                      <ellipse class="orbit-tail" cx="250" cy="250" rx="207" ry="110" pathLength="100"/>
+                      <ellipse class="orbit-dot" cx="250" cy="250" rx="207" ry="110" pathLength="100"/>
+                    </g>
+                    <circle class="orbit-halo" cx="250" cy="250" r="12"/>
+                  </g>
                   <circle class="orbit-center" cx="250" cy="250" r="4"/>
                 </svg>
               </div>

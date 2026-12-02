@@ -20,6 +20,7 @@
   const progress = $('.page-progress');
   const spine = $('#spineProgress');
   const canvas = $('#signalCanvas');
+  const aboutVisual = $('.about-visual');
   const roles = $$('.role, .brand-block');
   const timelines = $$('.timeline, .previous-roles');
   let motionOff = reduced.matches;
@@ -178,6 +179,10 @@
     }, { threshold: 0 });
     visibility.observe($('#home'));
     visibility.observe($('#connect'));
+    aboutVisual.toggleAttribute('data-orbit-paused', document.hidden);
+    new IntersectionObserver(([entry]) => {
+      aboutVisual.toggleAttribute('data-orbit-visible', entry.isIntersecting);
+    }).observe(aboutVisual);
   }
 
   const clock = () => {
@@ -418,6 +423,7 @@
   addEventListener('pointerup', () => { if (!fine.matches) pointer.active = false; }, { passive: true });
   addEventListener('pointercancel', () => { pointer.active = false; }, { passive: true });
   document.addEventListener('visibilitychange', () => {
+    aboutVisual.toggleAttribute('data-orbit-paused', document.hidden);
     clearTimeout(clockTimer);
     if (document.hidden) {
       cancelAnimationFrame(frame);

@@ -17,8 +17,9 @@ One animation scheduler owns the canvas and scroll updates. Geometry is reused
 between threads and particles, and canvas colours are batched. Device pixel ratio
 is capped at 1.6 on desktop and 1.35 on mobile. Fewer samples are used on mobile.
 
-Continuous animation runs only while the hero or Connect is active and visible.
-Reading sections redraw only after scroll or layout changes. Animation stops when
+The canvas animates continuously only while the hero or Connect is active and
+visible. Reading sections redraw the canvas after scroll or layout changes.
+The About graphic animates only while it is in view. Animation stops when
 the page is hidden, the menu is open, or the system
 requests reduced motion. Reduced motion keeps a static field. The title sequence
 appears only on the first visit in a tab session, never blocks interaction, and is
