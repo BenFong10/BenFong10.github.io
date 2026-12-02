@@ -21,6 +21,7 @@
   const spine = $('#spineProgress');
   const canvas = $('#signalCanvas');
   const aboutVisual = $('.about-visual');
+  aboutVisual.toggleAttribute('data-orbit-paused', document.hidden);
   const roles = $$('.role, .brand-block');
   const timelines = $$('.timeline, .previous-roles');
   let motionOff = reduced.matches;
@@ -32,6 +33,7 @@
   let width = innerWidth;
   let height = innerHeight;
   let sectionBounds = [];
+  let aboutBounds = { top: 0, bottom: 0 };
   let roleBounds = [];
   let timelineBounds = [];
   let active = '';
@@ -62,6 +64,8 @@
     width = innerWidth;
     height = innerHeight;
     sectionBounds = sections.map(el => ({ el, top: el.offsetTop, height: el.offsetHeight }));
+    const orbit = aboutVisual.getBoundingClientRect();
+    aboutBounds = { top: orbit.top + scrollY, bottom: orbit.bottom + scrollY };
     roleBounds = roles.map(el => ({ el, top: el.getBoundingClientRect().top + scrollY }));
     timelineBounds = timelines.map(el => ({ el, top: el.getBoundingClientRect().top + scrollY, height: el.offsetHeight }));
     pageHeight = Math.max(1, document.documentElement.scrollHeight - height);
@@ -179,10 +183,6 @@
     }, { threshold: 0 });
     visibility.observe($('#home'));
     visibility.observe($('#connect'));
-    aboutVisual.toggleAttribute('data-orbit-paused', document.hidden);
-    new IntersectionObserver(([entry]) => {
-      aboutVisual.toggleAttribute('data-orbit-visible', entry.isIntersecting);
-    }).observe(aboutVisual);
   }
 
   const clock = () => {
@@ -233,6 +233,7 @@
   function updateScroll() {
     const y = scrollY;
     const marker = y + height * .42;
+    aboutVisual.toggleAttribute('data-orbit-visible', aboutBounds.top < y + height && aboutBounds.bottom > y);
     let selected = sections[0];
     sectionBounds.forEach(item => { if (item.top <= marker) selected = item.el; });
     if (y >= pageHeight - 3) selected = sections.at(-1);
@@ -443,7 +444,13 @@
     clearTimeout(openingTimer);
     clearTimeout(menuFocusTimer);
   });
-  addEventListener('pageshow', () => { clock(); invalidateLayout(); });
+  addEventListener('pageshow', event => {
+    if (!event.persisted && location.hash === '#about' && scrollY === 0) {
+      $('#about').scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+    }
+    clock();
+    invalidateLayout();
+  });
   if ('ResizeObserver' in window) new ResizeObserver(invalidateLayout).observe(main);
   document.fonts?.ready.then(invalidateLayout);
   let seen = false;
